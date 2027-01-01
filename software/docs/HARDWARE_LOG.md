@@ -114,3 +114,7 @@
 
 ## 更新方式
 每次用户确认一个装配阶段后更新本文件，区分用户报告、照片核查和实测。不要将未验证项目标为实测通过。仅保存工程信息，不记录私人聊天、照片或凭据。
+
+## ESP32 固件归档（2027-01-01）
+
+已从用户实际 PlatformIO 工程复制原始 src/main.cpp、platformio.ini、.gitignore，存入仓库根目录 firmware/，保留源文件原字节。该工程是低亮度蓝绿紫星流拖尾测试版：GPIO18、144 WS2812B、GRB/800kHz、24像素拖尾、40ms帧延时和二次衰减。实机编译目录存在 firmware.bin / ELF；本次只归档源码，未重新编译或烧录。实机安装 Adafruit NeoPixel 1.16.0、espressif32 platform 7.0.1；原 ini 未锁版本，为保留原件未修改。电脑实时数据协议尚未实现。初始 System alive 和逐灯测试的历史版本仅有日志记录，不是当前 main.cpp。

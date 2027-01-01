@@ -19,3 +19,7 @@ PC 摄像头采集 → 手部识别 → 桌面坐标映射（校准） → 时�
 ## 软件归档核查（2027-01-01）
 
 已在 main 提交 `88b8efec40a6e796202d97deeb8518f0fcefd672` 核实实际软件位于 [software/](../README.md)，包含源码、Windows 安装/运行脚本、锁定直接依赖、模型下载脚本和单元测试。取该提交的 Python 源码在独立 Linux 环境运行 `python -m unittest discover -s tests -v`，9 项全部通过（未运行 Windows GUI、真实摄像头、下载模型或 ESP32）。配置 `config/starsea.json` 与模型二进制刻意不入库；新机器可下载模型并重新标定，若希望保留现有标定须另行备份配置。实际输出接口 `LedOutput.write(frame)` 在 `src/starsea/lighting.py`，当前为虚拟输出，真实硬件联调未完成。物理 ESP32 固件源码尚未在该提交发现。
+
+## ESP32 固件归档（2027-01-01）
+
+已从用户实际 PlatformIO 工程复制原始 src/main.cpp、platformio.ini、.gitignore，存入仓库根目录 firmware/，保留源文件原字节。该工程是低亮度蓝绿紫星流拖尾测试版：GPIO18、144 WS2812B、GRB/800kHz、24像素拖尾、40ms帧延时和二次衰减。实机编译目录存在 firmware.bin / ELF；本次只归档源码，未重新编译或烧录。实机安装 Adafruit NeoPixel 1.16.0、espressif32 platform 7.0.1；原 ini 未锁版本，为保留原件未修改。电脑实时数据协议尚未实现。初始 System alive 和逐灯测试的历史版本仅有日志记录，不是当前 main.cpp。
