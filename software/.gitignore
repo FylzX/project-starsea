@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+config/starsea.json
+models/*.part
+models/hand_landmarker.task
